@@ -58,6 +58,9 @@ class Solver {
     long Solve_Day09_part1();
     long Solve_Day09_part2();
 
+    long Solve_Day10_part1();
+    long Solve_Day10_part2();
+
 };
 
 namespace utils {
