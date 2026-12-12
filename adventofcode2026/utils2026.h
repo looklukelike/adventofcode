@@ -70,6 +70,31 @@ class Solver {
 
 namespace utils {
 
+struct Point {
+    int x, y;
+    char c = '.';
+    bool checked = false;
+    Point(int _x, int _y) : x(_x), y(_y) {};
+    Point(int _x, int _y, char _c) : x(_x), y(_y), c(_c) {};
+    bool operator==(const Point& right) const { return (x == right.x) && (y == right.y); }
+    bool operator<(const Point& right) const {
+        if (x == right.x) {
+            return y < right.y;
+        }
+        return x < right.x;
+    }
+};
+
+void PrintGrid(std::map<std::pair<int, int>, Point> _grid, std::pair<int, int> _gridSize) {
+    for (size_t y = 0; y < _gridSize.second; ++y) {
+        std::string out = "";
+        for (size_t x = 0; x < _gridSize.first; ++x) {
+            out += _grid.at({x, y}).c;
+        }
+        std::cout << out << std::endl;
+    }
+};
+
 }  // namespace utils
 
 #endif  // ADVENTOFCODE_UTILS2026_H
