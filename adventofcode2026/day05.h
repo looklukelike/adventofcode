@@ -27,12 +27,18 @@ struct Operation {
     Operation(std::string &pattern) {
         this->pattern = pattern;
 
-        if (std::regex_match(pattern, INSERT_RE)) type = INSERT;
-        if (std::regex_match(pattern, MULTIPLY_RE)) type = MULTIPLY;
-        if (std::regex_match(pattern, DIVIDE_RE)) type = DIVIDE;
-        if (std::regex_match(pattern, TRANSFORM_RE)) type = TRANSFORM;
-        if (std::regex_match(pattern, OCT_RE)) type = OCT;
-        if (std::regex_match(pattern, BACKSPACE_RE)) type = BACKSPACE;
+        if (std::regex_match(pattern, INSERT_RE))
+            type = INSERT;
+        else if (std::regex_match(pattern, MULTIPLY_RE))
+            type = MULTIPLY;
+        else if (std::regex_match(pattern, DIVIDE_RE))
+            type = DIVIDE;
+        else if (std::regex_match(pattern, TRANSFORM_RE))
+            type = TRANSFORM;
+        else if (std::regex_match(pattern, OCT_RE))
+            type = OCT;
+        else if (std::regex_match(pattern, BACKSPACE_RE))
+            type = BACKSPACE;
     };
 
     std::string Apply(std::string &targetStr) {
@@ -119,35 +125,8 @@ bool bruteForce(int target, std::vector<Operation> &operations) {
     return false;
 }
 
-bool bruteForce2(int target, std::vector<Operation> &operations) {
-    std::vector<char> seen(10000, 0);
-    std::queue<int> q;
-    seen[0] = 1;
-    q.push(0);
-    while (!q.empty()) {
-        int v = q.front();
-        q.pop();
-        for (auto &op : operations) {
-            std::string st = std::to_string(v);
-            st = op.Apply(st);
-            if (st.size() > 4) continue;  // oltre 4 cifre: il bottone non fa nulla
-            int w = std::stoi(st);
-            if (!seen[w]) {
-                seen[w] = 1;
-                q.push(w);
-            }
-        }
-    }
-    long sum = 0;
-    for (int i = 0; i < 10000; ++i)
-        if (seen[i]) sum += i;
-
-    return false;
-}
-
 inline int Solver::Solve_Day05_part1() {
     std::string pattern;
-    std::string target = "0";
 
     std::vector<Operation> inputOperations;
 
@@ -185,7 +164,7 @@ inline int Solver::Solve_Day05_part2() {
     int MAX_INT = 10000;
     std::vector<bool> seen(MAX_INT, false);
     std::queue<int> q;
-    seen[0] = 1;
+    seen[0] = true;
     q.push(0);
     while (!q.empty()) {
         int v = q.front();
@@ -193,7 +172,6 @@ inline int Solver::Solve_Day05_part2() {
         for (auto &op : inputOperations) {
             std::string st = std::to_string(v);
             st = op.Apply(st);
-            if (st.size() > 4) continue;
             int w = std::stoi(st);
             if (!seen[w]) {
                 seen[w] = true;
