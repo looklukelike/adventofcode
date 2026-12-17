@@ -1,6 +1,7 @@
 /Debug/
 /Release/
 /cmake-build-debug/
+/build/
 .project
 .cproject
 .DS_Store
